@@ -8,13 +8,113 @@
       "tags": [
         "Game jam",
         "Unity",
-        "C#"
+        "C#",
+        "Team"
       ],
+      "role": "Lead and programmer",
+      "team": "Four people",
+      "time": "Three days",
+      "tools": "Unity, C#",
+      "madefor": "Cozy Fall Jam 2026",
+      "result": "74th of 241 overall, 40th for presentation",
       "image": "images/mooncake/main-menu.png",
       "link": "https://mzee08.itch.io/the-last-mooncake",
       "linkLabel": "Play on itch.io",
       "source": "https://github.com/ChiNeXME/GameJamison",
       "sourceLabel": "View on GitHub"
+    },
+    {
+      "slug": "duck-fishing",
+      "title": "Duck fishing",
+      "date": "2026-02-26",
+      "summary": "One of four stalls in a 3D carnival made by a team of five. Cast a line into a paddling pool, hook a duck and keep hold of it while it fights back.",
+      "tags": [
+        "C++",
+        "OpenGL",
+        "Team"
+      ],
+      "role": "The fishing stall",
+      "team": "Five people",
+      "time": "About a week",
+      "tools": "C++, OpenGL",
+      "madefor": "A school group project",
+      "image": "images/work/duck-fishing.webp",
+      "video": "video/fishing.mp4",
+      "link": "index.html#fishing",
+      "linkLabel": "Try the catch minigame"
+    },
+    {
+      "slug": "horror-room",
+      "title": "Horror room",
+      "date": "2026-02-10",
+      "summary": "A first-person room to explore by torchlight. Collect three presents before your battery runs out, and find out who you saved.",
+      "tags": [
+        "C++",
+        "OpenGL",
+        "Solo"
+      ],
+      "role": "Everything on top of the school's framework",
+      "team": "Just me",
+      "tools": "C++, OpenGL",
+      "madefor": "A graphics assignment",
+      "image": "images/work/horror-room.webp",
+      "video": "video/horror.mp4",
+      "link": "index.html#horror",
+      "linkLabel": "Move the torch yourself"
+    },
+    {
+      "slug": "rpg-pinball",
+      "title": "RPG Pinball",
+      "date": "2026-02-08",
+      "summary": "Pinball where the bumpers aren't the target. Hit the falling enemies before they reach the bottom, and collect upgrades for more balls and more damage.",
+      "tags": [
+        "C++",
+        "OpenGL",
+        "Solo"
+      ],
+      "role": "Everything on top of the school's framework",
+      "team": "Just me",
+      "tools": "C++, OpenGL",
+      "madefor": "A physics assignment",
+      "image": "images/work/pinball.webp",
+      "video": "video/pinball.mp4",
+      "link": "index.html#pinball-section",
+      "linkLabel": "Play it in your browser"
+    },
+    {
+      "slug": "gladiator-arena",
+      "title": "Gladiator Arena",
+      "date": "2025-08-29",
+      "summary": "A text RPG that runs in the console, with turn-based fights, attacks you type out and eight chapters of story. Made by a team of five.",
+      "tags": [
+        "C++",
+        "Team"
+      ],
+      "role": "Combat screen, status effects display, combat sound",
+      "team": "Five people",
+      "time": "About two weeks",
+      "tools": "C++",
+      "madefor": "A school group project",
+      "image": "images/work/gladiator-arena.webp",
+      "play": "arena"
+    },
+    {
+      "slug": "stealth-shooter",
+      "title": "Stealth shooter",
+      "date": "2025-08-13",
+      "summary": "A top-down shooter where guards patrol the building and can only see what's in front of them. Stay out of their view, grab the objective and get out.",
+      "tags": [
+        "C++",
+        "OpenGL",
+        "Solo"
+      ],
+      "role": "Everything on top of the school's framework",
+      "team": "Just me",
+      "tools": "C++, OpenGL",
+      "madefor": "A graphics assignment",
+      "image": "images/work/stealth-shooter.webp",
+      "video": "video/stealth.mp4",
+      "play": "stealth"
     }
   ]
 }

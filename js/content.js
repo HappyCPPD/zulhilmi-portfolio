@@ -1,152 +1,162 @@
+// Lists and articles, read from devlogs/ and projects/.
+// Add new ones with tools/content.py; nothing in here needs to change.
 (function () {
   "use strict";
 
-  var TYPES = {
-    devlogs: {
-      dir: "devlogs", page: "devlog.html", index: "devlogs.html",
-      list: "postList", article: "postContent", all: "All devlogs",
-      emptyTitle: "No devlogs yet",
-      emptyText: "The first one is still being written. Until then, the projects page shows what I’m working on.",
-      emptyLink: ["projects.html", "See projects"]
-    },
-    projects: {
-      dir: "projects", page: "project.html", index: "projects.html",
-      list: "projectList", article: "postContent", all: "All projects"
-    }
+  var KINDS = {
+    devlog: { dir: "devlogs", page: "devlog.html", back: "devlogs.html", all: "All devlogs", go: "Read the devlog" },
+    project: { dir: "projects", page: "project.html", back: "projects.html", all: "All projects", go: "See the project" }
   };
 
   function esc(s) {
-    return String(s == null ? "" : s)
-      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
   function safeUrl(u) {
     u = String(u || "").trim();
-    return /^(https?:\/\/|[a-z0-9_./-]+$)/i.test(u) ? u : "";
+    return /^(https?:\/\/|[a-z0-9_./-]+(#[a-z0-9-]+)?$)/i.test(u) ? u : "";
   }
-
-  function getItems(data) {
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data.posts)) return data.posts;
-    return [];
-  }
-
   function fmtDate(d) {
-    if (!d) return "";
-    var dt = new Date(d);
-    if (isNaN(dt)) return d;
-    return new Intl.DateTimeFormat("en-SG", { year: "numeric", month: "short", day: "numeric" }).format(dt);
+    var t = new Date(d);
+    return isNaN(t) ? String(d || "") : new Intl.DateTimeFormat("en-SG", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(t);
   }
-
-  function loadManifest(t) {
-    return fetch(t.dir + "/manifest.json", { cache: "no-store" }).then(function (r) {
+  function fmtMonth(d) {
+    var t = new Date(d);
+    return isNaN(t) ? String(d || "") : new Intl.DateTimeFormat("en-SG", { year: "numeric", month: "long", timeZone: "UTC" }).format(t);
+  }
+  function posts(kind) {
+    return fetch(KINDS[kind].dir + "/manifest.json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("manifest " + r.status);
       return r.json();
+    }).then(function (d) {
+      return (d.posts || []).slice().sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); });
     });
   }
 
-  function stripFrontMatter(md) {
-    return md.replace(/^﻿?---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+  function entry(p, k) {
+    var img = safeUrl(p.image), clip = safeUrl(p.video), work = k === KINDS.project;
+    return '<a class="entry" href="' + k.page + "?slug=" + encodeURIComponent(p.slug) + '">' +
+      (img ? '<div class="shot"><img src="' + esc(img) + '" alt="" loading="lazy" />' +
+        (clip ? '<video src="' + esc(clip) + '" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>' : "") + "</div>" : "") +
+      '<div class="entry-text"><p class="entry-meta">' + (work ? esc(p.tools) + '<time datetime="' + esc(p.date) + '">' + esc(fmtMonth(p.date)) + "</time>"
+        : '<time datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + "</time>") + "</p><h3>" + esc(p.title) + "</h3><p>" +
+      esc(p.summary) + '</p><span class="go">' + k.go + "</span></div></a>";
   }
 
-  function done(el) { el.setAttribute("aria-busy", "false"); }
-
-  function tagsHtml(tags) {
-    var chips = (tags || []).map(function (x) { return '<span class="chip">' + esc(x) + "</span>"; }).join("");
-    return chips ? '<div class="tags">' + chips + "</div>" : "";
+  // Gameplay clips play while a card is pointed at or focused. On touch screens they play while in view.
+  function clips(el) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function run(card, on) {
+      var v = card && card.querySelector("video");
+      if (!v) return;
+      if (on) v.play().then(function () { card.classList.add("is-playing"); }).catch(function () {});
+      else { v.pause(); card.classList.remove("is-playing"); }
+    }
+    if (window.matchMedia("(hover: hover)").matches) {
+      el.querySelectorAll(".entry").forEach(function (c) {
+        c.addEventListener("pointerenter", function () { run(c, true); });
+        c.addEventListener("pointerleave", function () { run(c, false); });
+        c.addEventListener("focus", function () { run(c, true); });
+        c.addEventListener("blur", function () { run(c, false); });
+      });
+    } else {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { run(e.target, e.isIntersecting); }); }, { threshold: .6 });
+      el.querySelectorAll(".entry").forEach(function (c) { io.observe(c); });
+    }
   }
 
-  function renderDevlogs(t) {
-    var el = document.getElementById(t.list);
-    if (!el) return;
-    loadManifest(t).then(function (data) {
-      var items = getItems(data).slice().sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); });
-      done(el);
+  // Tag buttons appear once there are enough entries for them to help.
+  function filters(box, items, draw) {
+    var count = {};
+    items.forEach(function (p) { (p.tags || []).forEach(function (t) { count[t] = (count[t] || 0) + 1; }); });
+    var tags = Object.keys(count).filter(function (t) { return count[t] < items.length; })
+      .sort(function (a, b) { return count[b] - count[a] || a.localeCompare(b); });
+    if (items.length < 4 || !tags.length) return;
+    box.innerHTML = ["All"].concat(tags).map(function (t, i) {
+      return '<button type="button" aria-pressed="' + (i === 0) + '">' + esc(t) + "</button>";
+    }).join("");
+    box.hidden = false;
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      box.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+      var tag = b === box.firstElementChild ? null : b.textContent;
+      draw(items.filter(function (p) { return !tag || (p.tags || []).indexOf(tag) > -1; }));
+    });
+  }
+
+  document.querySelectorAll("[data-list]").forEach(function (el) {
+    var kind = el.dataset.list, k = KINDS[kind], limit = Number(el.dataset.limit) || Infinity;
+    function draw(items) {
+      el.innerHTML = items.slice(0, limit).map(function (p) { return entry(p, k); }).join("");
+      clips(el);
+    }
+    posts(kind).then(function (items) {
+      var only = (el.dataset.only || "").split(" ").filter(Boolean);
+      if (only.length) items = items.filter(function (p) { return only.indexOf(p.slug) > -1; });
       if (!items.length) {
-        el.innerHTML = '<div class="empty"><h2>' + esc(t.emptyTitle) + "</h2><p>" + esc(t.emptyText) + "</p>" +
-          '<a class="text-link" href="' + t.emptyLink[0] + '">' + esc(t.emptyLink[1]) + '<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>';
+        if (limit === Infinity) el.innerHTML = '<p class="lede">Nothing here yet.</p>';
         return;
       }
-      el.innerHTML = items.map(function (p) {
-        var img = safeUrl(p.image);
-        return '<a class="post-item' + (img ? " has-thumb" : "") + '" href="' + t.page + "?slug=" + encodeURIComponent(p.slug) + '">' +
-          (img ? '<img class="post-thumb" src="' + esc(img) + '" alt="" loading="lazy" decoding="async" />' : "") +
-          '<time datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date)) + "</time>" +
-          "<h2>" + esc(p.title) + "</h2>" +
-          '<i class="ph ph-arrow-up-right" aria-hidden="true"></i>' +
-          (p.summary ? "<p>" + esc(p.summary) + "</p>" : "") + tagsHtml(p.tags) + "</a>";
-      }).join("");
-    }).catch(function (err) {
-      done(el);
-      console.warn("Could not load " + t.dir + "/manifest.json (" + err.message + "). Serve the site over http, e.g. `python -m http.server`.");
-      el.innerHTML = '<div class="empty"><h2>Devlogs didn\'t load</h2><p>Refresh the page to try again.</p></div>';
+      draw(items);
+      var bar = el.parentNode.querySelector("[data-filters]"), box = el.closest("[data-list-section]");
+      if (bar) filters(bar, items, draw);
+      if (box) box.hidden = false;
+    }).catch(function () {
+      el.innerHTML = '<p class="lede">This list didn’t load. Refresh the page to try again.</p>';
     });
+  });
+
+  var art = document.querySelector("[data-article]");
+  if (!art) return;
+  var k = KINDS[art.dataset.article];
+  var slug = new URLSearchParams(location.search).get("slug") || "";
+  var head = document.getElementById("articleHead"), prose = document.getElementById("prose");
+
+  function missing() {
+    document.title = "Page not found | Muhammad Zulhilmi";
+    head.innerHTML = "<h1>This page isn’t here</h1><p class=\"lede\">The link may be old or mistyped.</p>" +
+      '<div class="actions"><a class="btn btn-solid" href="' + k.back + '">' + k.all + "</a></div>";
+    prose.hidden = true;
+    document.querySelector(".next").hidden = true;
   }
+  if (!/^[a-z0-9-]+$/i.test(slug)) { missing(); return; }
 
-  function renderProjects(t) {
-    var el = document.getElementById(t.list);
-    if (!el) return;
-    loadManifest(t).then(function (data) {
-      var items = getItems(data).slice().sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); });
-      done(el);
-      if (!items.length) { el.hidden = true; return; }
-      el.innerHTML = items.map(function (p) {
-        var img = safeUrl(p.image);
-        return '<a class="project-card" href="' + t.page + "?slug=" + encodeURIComponent(p.slug) + '">' +
-          (img ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async" />' : "") +
-          '<div class="project-body"><h3>' + esc(p.title) + "</h3>" +
-          (p.summary ? "<p>" + esc(p.summary) + "</p>" : "") + tagsHtml(p.tags) + "</div></a>";
-      }).join("");
-    }).catch(function () { done(el); el.hidden = true; });
-  }
-
-  function notFound(el, t) {
-    done(el);
-    el.innerHTML = '<div class="empty"><h2>Not found</h2><p>The link may be wrong, or it was removed.</p>' +
-      '<a class="text-link" href="' + t.index + '">' + esc(t.all) + '<i class="ph ph-arrow-right" aria-hidden="true"></i></a></div>';
-  }
-
-  function renderArticle(t) {
-    var el = document.getElementById(t.article);
-    if (!el) return;
-    var slug = new URLSearchParams(location.search).get("slug");
-    if (!slug || !/^[a-z0-9-]+$/i.test(slug)) { notFound(el, t); return; }
-
-    loadManifest(t).then(function (data) {
-      var meta = getItems(data).filter(function (p) { return p.slug === slug; })[0];
-      return fetch(t.dir + "/" + slug + ".md", { cache: "no-store" }).then(function (r) {
-        if (!r.ok) throw new Error("md " + r.status);
-        return r.text();
-      }).then(function (md) {
-        var title = (meta && meta.title) || slug;
-        document.title = title + " | Muhammad Zulhilmi";
-        var body = stripFrontMatter(md);
-        var html = (window.DOMPurify && window.marked)
-          ? window.DOMPurify.sanitize(window.marked.parse(body))
-          : "<p>" + esc(body) + "</p>";
-        var link = meta && safeUrl(meta.link);
-        var source = meta && safeUrl(meta.source);
-        function btn(href, label, cls, icon) {
-          return href ? '<a class="btn ' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) +
-            '<span class="btn-icon" aria-hidden="true"><i class="ph ' + icon + '"></i></span>' +
-            '<span class="visually-hidden"> (opens in a new tab)</span></a>' : "";
-        }
-        done(el);
-        el.innerHTML =
-          "<h1>" + esc(title) + "</h1>" +
-          (meta && meta.date ? '<p class="meta"><time datetime="' + esc(meta.date) + '">' + esc(fmtDate(meta.date)) + "</time></p>" : "") +
-          (meta ? tagsHtml(meta.tags) : "") +
-          '<div class="markdown">' + html + "</div>" +
-          (link || source ? '<p class="article-link">' + btn(link, (meta && meta.linkLabel) || "Open project", "btn-primary", "ph-arrow-up-right") +
-            btn(source, (meta && meta.sourceLabel) || "Source code", "btn-quiet", "ph-github-logo") + "</p>" : "");
-      });
-    }).catch(function () { notFound(el, t); });
-  }
-
-  window.contentInit = function (mode) {
-    if (mode === "devlogs") renderDevlogs(TYPES.devlogs);
-    else if (mode === "devlog") renderArticle(TYPES.devlogs);
-    else if (mode === "projects") renderProjects(TYPES.projects);
-    else if (mode === "project") renderArticle(TYPES.projects);
-  };
+  Promise.all([
+    posts(art.dataset.article),
+    fetch(k.dir + "/" + slug + ".md", { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error("article " + r.status);
+      return r.text();
+    })
+  ]).then(function (res) {
+    var meta = res[0].filter(function (p) { return p.slug === slug; })[0] || { title: slug };
+    var body = res[1].replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    var link = safeUrl(meta.link), source = safeUrl(meta.source);
+    var play = /^[a-z]+$/.test(meta.play || "") ? meta.play : "";
+    document.title = meta.title + " | Muhammad Zulhilmi";
+    head.innerHTML = "<h1>" + esc(meta.title) + "</h1>" +
+      '<p class="meta"><time datetime="' + esc(meta.date) + '">' + esc((k === KINDS.project ? fmtMonth : fmtDate)(meta.date)) + "</time></p>" +
+      (meta.summary ? '<p class="lede">' + esc(meta.summary) + "</p>" : "") +
+      (link || source || play ? '<div class="actions">' +
+        (play ? '<a class="btn btn-solid" href="#play">Play it here</a>' : "") +
+        (link ? '<a class="btn btn-solid" href="' + esc(link) + '">' + esc(meta.linkLabel || "Open project") + "</a>" : "") +
+        (source ? '<a class="btn btn-line" href="' + esc(source) + '">' + esc(meta.sourceLabel || "Source code") + "</a>" : "") + "</div>" : "");
+    var facts = [["role", "My role"], ["team", "Team"], ["time", "Time"], ["tools", "Made with"], ["madefor", "Made for"], ["result", "Jam result"]]
+      .filter(function (f) { return meta[f[0]]; });
+    prose.innerHTML = DOMPurify.sanitize(marked.parse(body));
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      prose.querySelectorAll("video[autoplay]").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+    }
+    if (facts.length) {
+      var dl = document.createElement("dl");
+      dl.className = "facts";
+      dl.innerHTML = facts.map(function (f) { return "<div><dt>" + f[1] + "</dt><dd>" + esc(meta[f[0]]) + "</dd></div>"; }).join("");
+      prose.prepend(dl);
+    }
+    if (play) {   // a game to play on the page, built by js/<play>.js
+      var area = document.createElement("section"), code = document.createElement("script");
+      area.id = "play"; area.className = "wrap play"; area.setAttribute("aria-label", "Play " + meta.title);
+      prose.before(area);
+      code.src = "js/" + play + ".js"; document.body.append(code);
+    }
+  }).catch(missing);
 })();

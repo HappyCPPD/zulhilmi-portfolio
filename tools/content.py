@@ -15,8 +15,10 @@ Every .md file in devlogs/ and projects/ starts with a small header between two 
 
 Projects can also use `image:` (a thumbnail path such as images/foo.png), `link:` (a play or
 source URL) and `linkLabel:` (the button text),
-`source:` and `sourceLabel:` (a GitHub button next to it). Files whose name starts with _ are ignored.
-err if u have any questions figure it out or smth.
+`source:` and `sourceLabel:` (a GitHub button next to it). 
+`play: stealth` puts the game in js/stealth.js above the text.
+The optional facts `role:`, `team:`, `time:`, `tools:`, `madefor:` and `result:` show at the top of the page.
+Files whose name starts with _ are ignored.
 """
 import datetime
 import json
@@ -47,6 +49,10 @@ tags: Unity, C#
 image: images/example.png
 link: https://mzee08.itch.io
 linkLabel: Play on itch.io
+role: Programmer
+team: Just me
+time: Two weeks
+tools: Unity, C#
 ---
 
 Write about the project here in markdown.

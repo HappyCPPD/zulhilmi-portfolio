@@ -2,7 +2,13 @@
 title: The Last Mooncake
 date: 2026-09-30
 summary: A cozy game about a small bakery on the night of the Mid-Autumn Festival. Read each customer's story to bake them the right mooncake. Made in three days for Cozy Fall Jam 2026.
-tags: Game jam, Unity, C#
+tags: Game jam, Unity, C#, Team
+role: Lead and programmer
+team: Four people
+time: Three days
+tools: Unity, C#
+madefor: Cozy Fall Jam 2026
+result: 74th of 241 overall, 40th for presentation
 image: images/mooncake/main-menu.png
 link: https://mzee08.itch.io/the-last-mooncake
 linkLabel: Play on itch.io
@@ -19,6 +25,18 @@ We made it for [Cozy Fall Jam 2026](https://itch.io/jam/cozy-fall-jam-2026) arou
 ## My part
 
 I was the lead and a programmer on a team of four. I built the dialogue system that runs every conversation in the game: portraits swap in when each character speaks, their mouths move while they talk, and every character has their own voice. I also built the settings menu, the audio players for music and sound effects, and saving, and I did the UI and the portraits for the NPCs.
+
+![Artemis the black cat on a windowsill, looking up at a bright moon over the town](images/game/ending.webp)
+
+We had all worked at 1920 x 1080, and the UI scaled badly on other screens. We fixed the resolution scaling and resubmitted.
+
+## How it did
+
+It placed 40th of 241 for presentation and 74th overall. You can see the [full results on the jam page](https://itch.io/jam/cozy-fall-jam-2026/rate/5063668).
+
+> “Cute game, amazing UI design, wonderful art and character designs. The game has a lot of polish”
+
+I Am FourSquares, another entrant, in the jam comments
 
 ## Read more
 

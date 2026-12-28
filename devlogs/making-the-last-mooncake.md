@@ -7,7 +7,7 @@ image: images/mooncake/main-menu.png
 ---
 
 <figure class="fig">
-  <img src="images/mooncake/main-menu.png" width="962" height="536" alt="main menu shit" />
+  <img src="images/mooncake/main-menu.png" width="962" height="536" alt="The Last Mooncake main menu: Play, Settings and Quit beside a window where Artemis the cat watches the moon" />
   <figcaption>The main menu. Artemis, waiting for the moon to come back.</figcaption>
 </figure>
 
@@ -59,7 +59,7 @@ We were still working out who owned what. HappyCPPD started on a simple top-down
 
 <figure class="fig fig-log">
   <div class="log-scroll" tabindex="0" role="group" aria-label="Day 1 commit history, scrollable">
-    <img src="images/mooncake/commits-day1.png" width="406" height="1258" alt="who eve reads these also i just learnt baout figcaption so yay" loading="lazy" />
+    <img src="images/mooncake/commits-day1.png" width="406" height="1258" alt="GitHub commit list for day 1, from the initial check-in to the dialogue improvements" loading="lazy" />
   </div>
   <figcaption>Day 1 commits, scroll to read. Note the "Revert" followed by "Reapply". That was us learning to share a repo.</figcaption>
 </figure>
@@ -69,7 +69,7 @@ We were still working out who owned what. HappyCPPD started on a simple top-down
 The commits slowed down, but the work inside them didn't. HappyCPPD wrote the dialogue and scripts for the NPCs, made assets, built and polished the gameplay loop, and wrote the documents. I added a global SFX and BGM player, then built the settings menu (volume and auto notes), manual note taking for when auto notes is off, and saving for all of it.
 
 <figure class="fig fig-sm">
-  <img src="images/mooncake/commits-day2.png" width="482" height="294" alt="stf" loading="lazy" />
+  <img src="images/mooncake/commits-day2.png" width="482" height="294" alt="GitHub commit list for day 2: settings, dialogue and the tutorial customer Lina" loading="lazy" />
   <figcaption>Day 2 commits. Lina joins the game.</figcaption>
 </figure>
 
@@ -81,7 +81,7 @@ HappyCPPD made the final assets (Artemis, backgrounds and so on), the intro and 
 
 <figure class="fig fig-log">
   <div class="log-scroll" tabindex="0" role="group" aria-label="Day 3 commit history, scrollable">
-    <img src="images/mooncake/commits-day3.png" width="374" height="1408" alt="STAFF" loading="lazy" />
+    <img src="images/mooncake/commits-day3.png" width="374" height="1408" alt="GitHub commit list for day 3: fixes, portraits, sound and final assets" loading="lazy" />
   </div>
   <figcaption>Day 3 commits, scroll to read. Almost every one is a fix, a portrait or a sound.</figcaption>
 </figure>
