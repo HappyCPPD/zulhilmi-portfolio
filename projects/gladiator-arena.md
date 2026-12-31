@@ -1,6 +1,7 @@
 ---
 title: Gladiator Arena
 date: 2025-08-29
+year: 1
 summary: A text RPG that runs in the console, with turn-based fights, attacks you type out and eight chapters of story. Made by a team of five.
 tags: C++, Team
 role: Combat screen, status effects display, combat sound

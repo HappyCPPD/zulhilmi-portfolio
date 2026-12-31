@@ -1,6 +1,7 @@
 ---
 title: Stealth shooter
 date: 2025-08-13
+year: 1
 summary: A top-down shooter where guards patrol the building and can only see what's in front of them. Stay out of their view, grab the objective and get out.
 tags: C++, OpenGL, Solo
 role: Everything on top of the school's framework

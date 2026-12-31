@@ -16,5 +16,14 @@ Pictures and clips in `images/work`, `images/duck` and `video` were captured fro
 - The horror room is a fan tribute to Five Nights at Freddy's by Scott Cawthon.
 - RPG Pinball, the horror room and the stealth shooter use an OpenGL framework provided by Nanyang Polytechnic.
 
+Year 2 projects:
+
+- The League of Legends stat tracker is by Zulhilmi and a classmate. Champion pictures and rank emblems belong to Riot Games. The app isn't made or endorsed by Riot.
+- The knight platformer uses the woods tileset by Karsiori and other sprite packs, and the A* Pathfinding Project by Aron Granberg. Its two pictures were drawn from the Unity level files.
+- The lava platformer uses an OpenGL framework provided by Nanyang Polytechnic.
+- The portals follow Sebastian Lague's portal setup.
+- The car in `js/data/race-car.bin.gz` is from Kenney's Car Kit (CC0).
+- The pictures of the slingshot, race, arena shooter and water come from the browser versions on this site.
+
 Fonts: Gabarito and Atkinson Hyperlegible Next / Mono, SIL Open Font License 1.1.
-Libraries: marked (MIT), DOMPurify (Apache 2.0 / MPL 2.0).
+Libraries: marked (MIT), DOMPurify (Apache 2.0 / MPL 2.0), three.js (MIT), Planck.js (MIT).

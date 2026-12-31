@@ -1,8 +1,9 @@
 ---
 title: The Last Mooncake
 date: 2026-09-30
+year: 2
 summary: A cozy game about a small bakery on the night of the Mid-Autumn Festival. Read each customer's story to bake them the right mooncake. Made in three days for Cozy Fall Jam 2026.
-tags: Game jam, Unity, C#, Team
+tags: Game jam, Unity, Team
 role: Lead and programmer
 team: Four people
 time: Three days
