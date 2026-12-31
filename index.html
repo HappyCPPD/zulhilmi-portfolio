@@ -49,7 +49,7 @@
       <dl class="wrap sill">
         <div><dt>Second year</dt><dd>Game Development &amp; Technology, Nanyang Polytechnic</dd></div>
         <div><dt>Graduating April 2028</dt><dd>Internship first, then full time</dd></div>
-        <div><dt>C#, C++, Unity, OpenGL</dt><dd>Also Unreal and Roblox Studio</dd></div>
+        <div><dt>C#, C++, Unity, OpenGL</dt><dd>Also HLSL, Kotlin and SQL</dd></div>
         <div><dt>40th of 241 for presentation</dt><dd>Cozy Fall Jam 2026</dd></div>
       </dl>
     </section>
@@ -139,6 +139,54 @@ else
       </div>
     </section>
 
+    <section class="section" id="slingshot" aria-labelledby="slingshot-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="slingshot-title">Slingshot</h2>
+          <p class="lede">A 2D physics game with four kinds of bird and twelve levels, made alone in Unity. All twelve are here with the same masses, forces and block health, running on a port of the physics engine Unity uses.</p>
+        </div>
+        <div class="game-wide" id="slingshotGame"></div>
+        <div class="under">
+          <dl class="spec"><div><dt>My part</dt><dd>Solo, everything but the engine</dd></div><div><dt>Made with</dt><dd>Unity, C#</dd></div><div><dt>Made for</dt><dd>Game physics, year 2</dd></div></dl>
+          <div class="actions">
+            <button class="btn btn-line toggle" type="button" data-sling-debug aria-pressed="false">Show the physics</button>
+            <a class="btn btn-line" href="project.html?slug=slingshot">See how it works</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sea" id="sea" aria-labelledby="sea-title">
+      <canvas class="sea-view"></canvas>
+      <div class="wrap sea-text">
+        <h2 id="sea-title">Water shader</h2>
+        <p class="lede">I wrote this in HLSL for Unity. Noise bends three layers of waves, and the depth behind the surface decides where the foam goes. Change the numbers and watch the sea.</p>
+        <div class="sea-panel" data-sea-panel></div>
+        <a class="btn btn-line" href="project.html?slug=water-and-portals">See the shaders</a>
+      </div>
+    </section>
+
+    <section class="section" id="race" aria-labelledby="race-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="race-title">Obstacle race</h2>
+          <p class="lede">A race through a valley I sculpted in Unity, full of things that get in the way. The crates are soft, the walkers place each foot with inverse kinematics, and the robots go limp when you hit them.</p>
+        </div>
+        <div class="game-wide" id="raceGame"></div>
+        <div class="under">
+          <dl class="spec"><div><dt>My part</dt><dd>Solo, code and level</dd></div><div><dt>Made with</dt><dd>Unity, C#</dd></div><div><dt>Made for</dt><dd>Game physics, year 2</dd></div></dl>
+          <div class="actions"><a class="btn btn-line" href="project.html?slug=obstacle-race">See how it works</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="row-head"><h2 id="more-title">More from year 2</h2><a class="btn btn-line" href="projects.html">All projects</a></div>
+        <div class="entries grid" data-list="project" data-only="lava-platformer knight-platformer arena-shooter lol-stat-tracker"></div>
+      </div>
+    </section>
+
     <section class="section" id="pinball-section" aria-labelledby="pinball-title">
       <div class="wrap split" id="pinballGame" data-mode="demo">
         <div class="split-text">
@@ -211,13 +259,9 @@ else
       </div>
     </section>
 
-    <section class="section" aria-labelledby="more-title">
+    <section class="section" aria-labelledby="devlog-title">
       <div class="wrap">
-        <div class="row-head"><h2 id="more-title">More projects</h2><a class="btn btn-line" href="projects.html">All projects</a></div>
-        <div class="entries grid" data-list="project" data-only="stealth-shooter gladiator-arena"></div>
-      </div>
-      <div class="wrap devlog-row">
-        <div class="row-head"><h2>Latest devlog</h2><a class="btn btn-line" href="devlogs.html">All devlogs</a></div>
+        <div class="row-head"><h2 id="devlog-title">Latest devlog</h2><a class="btn btn-line" href="devlogs.html">All devlogs</a></div>
         <div class="entries" data-list="devlog" data-limit="1"></div>
       </div>
     </section>
@@ -243,13 +287,16 @@ else
         <li><a href="resume.html">Resume</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-      <p class="credit">Art and sound from The Last Mooncake are by Hoji, HappyCPPD, lbummer and Zulhilmi. The carnival and Gladiator Arena were made with school teams.</p>
+      <p class="credit">Art and sound from The Last Mooncake are by Hoji, HappyCPPD, lbummer and Zulhilmi. The carnival, Gladiator Arena and the stat tracker were made with school teams. The race car is by Kenney.</p>
     </div>
   </footer>
 
   <script src="js/moon.js"></script>
   <script src="js/sky.js"></script>
   <script src="js/dialogue.js"></script>
+  <script src="js/slingshot.js"></script>
+  <script src="js/water.js"></script>
+  <script src="js/race.js"></script>
   <script src="js/pinball.js"></script>
   <script src="js/torch.js"></script>
   <script src="js/fishing.js"></script>

@@ -5,6 +5,9 @@
 
   var STEPS = [
     { id: "dialogue", text: "Finish Lina’s scene", href: "index.html#mooncake" },
+    { id: "slingshot", text: "Clear a slingshot level", href: "index.html#slingshot" },
+    { id: "water", text: "Change the sea", href: "index.html#sea" },
+    { id: "race", text: "Finish the race", href: "index.html#race" },
     { id: "pinball", text: "Score 500 in RPG Pinball", href: "index.html#pinball" },
     { id: "torch", text: "Find the present in the dark", href: "index.html#horror" },
     { id: "duck", text: "Catch a duck", href: "index.html#fishing" }

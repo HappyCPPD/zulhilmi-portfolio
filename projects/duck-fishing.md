@@ -1,6 +1,7 @@
 ---
 title: Duck fishing
 date: 2026-02-26
+year: 1
 summary: One of four stalls in a 3D carnival made by a team of five. Cast a line into a paddling pool, hook a duck and keep hold of it while it fights back.
 tags: C++, OpenGL, Team
 role: The fishing stall

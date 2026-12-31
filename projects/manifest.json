@@ -1,14 +1,48 @@
 {
   "posts": [
     {
+      "slug": "water-and-portals",
+      "title": "Water and portals",
+      "date": "2026-12-09",
+      "year": "2",
+      "summary": "A set of shaders written in HLSL for Unity. There's a sea with foam around the rocks, two portals you can see through and a ball that shows through walls.",
+      "tags": [
+        "Unity",
+        "Shaders",
+        "Solo"
+      ],
+      "role": "Shaders and the C# behind them",
+      "team": "Just me",
+      "tools": "Unity, HLSL, C#",
+      "madefor": "Shader programming, year 2",
+      "image": "images/work/water-and-portals.webp",
+      "play": "water"
+    },
+    {
+      "slug": "lol-stat-tracker",
+      "title": "League of Legends stat tracker",
+      "date": "2026-12-04",
+      "year": "2",
+      "summary": "An Android app that looks up a League of Legends player and shows their rank, their most played champions and the match they're in.",
+      "tags": [
+        "Android",
+        "Team"
+      ],
+      "role": "API calls, Ranked and Champions tabs",
+      "team": "Two people",
+      "tools": "Kotlin, Jetpack Compose",
+      "madefor": "Mobile programming, year 2",
+      "image": "images/work/lol-stat-tracker.webp"
+    },
+    {
       "slug": "the-last-mooncake",
       "title": "The Last Mooncake",
       "date": "2026-09-30",
+      "year": "2",
       "summary": "A cozy game about a small bakery on the night of the Mid-Autumn Festival. Read each customer's story to bake them the right mooncake. Made in three days for Cozy Fall Jam 2026.",
       "tags": [
         "Game jam",
         "Unity",
-        "C#",
         "Team"
       ],
       "role": "Lead and programmer",
@@ -24,9 +58,112 @@
       "sourceLabel": "View on GitHub"
     },
     {
+      "slug": "knight-platformer",
+      "title": "Knight platformer",
+      "date": "2026-08-12",
+      "year": "2",
+      "summary": "A side-scroller where you can grapple onto your enemies. Three levels, with bats, evil knights and a boss at the end.",
+      "tags": [
+        "Unity",
+        "Solo"
+      ],
+      "role": "All the gameplay code and the levels",
+      "team": "Just me",
+      "tools": "Unity, C#",
+      "madefor": "2D game development, year 2",
+      "image": "images/work/knight-platformer.webp"
+    },
+    {
+      "slug": "lava-platformer",
+      "title": "Lava platformer",
+      "date": "2026-08-11",
+      "year": "2",
+      "summary": "A C++ platformer where the kick from your gun is how you get over the lava. Every shot moves you, and you can run out of bullets.",
+      "tags": [
+        "C++",
+        "OpenGL",
+        "Solo"
+      ],
+      "role": "Everything on top of the school's framework",
+      "team": "Just me",
+      "tools": "C++, OpenGL",
+      "madefor": "Gameplay programming, year 2",
+      "image": "images/work/lava-platformer.webp",
+      "video": "video/lava-one.mp4"
+    },
+    {
+      "slug": "obstacle-race",
+      "title": "Obstacle race",
+      "date": "2026-07-29",
+      "year": "2",
+      "summary": "A race through a valley full of soft crates, cannons, walls you can shoot down and four-legged walkers that follow you.",
+      "tags": [
+        "Unity",
+        "Solo"
+      ],
+      "role": "Code and level",
+      "team": "Just me",
+      "tools": "Unity, C#",
+      "madefor": "Game physics, year 2",
+      "image": "images/work/obstacle-race.webp",
+      "play": "race"
+    },
+    {
+      "slug": "quiz-database",
+      "title": "Quiz database",
+      "date": "2026-07-27",
+      "year": "2",
+      "summary": "A quiz you play in the console, with every question, answer and score kept in a MySQL database.",
+      "tags": [
+        "C++",
+        "Databases",
+        "Solo"
+      ],
+      "role": "Database design and code",
+      "team": "Just me",
+      "tools": "C++, MySQL",
+      "madefor": "Game database management, year 2",
+      "image": "images/work/quiz-database.webp"
+    },
+    {
+      "slug": "slingshot",
+      "title": "Slingshot",
+      "date": "2026-06-07",
+      "year": "2",
+      "summary": "A 2D physics puzzle game with twelve levels. Pull back the slingshot, knock down the blocks and get every pig before you run out of birds.",
+      "tags": [
+        "Unity",
+        "Solo"
+      ],
+      "role": "Everything except the physics engine",
+      "team": "Just me",
+      "tools": "Unity, C#",
+      "madefor": "Game physics, year 2",
+      "image": "images/work/slingshot.webp",
+      "play": "slingshot"
+    },
+    {
+      "slug": "arena-shooter",
+      "title": "Arena shooter",
+      "date": "2026-06-02",
+      "year": "2",
+      "summary": "A top-down shooter where you're a triangle and everything else is a hexagon. Five waves, then a boss that keeps calling for help.",
+      "tags": [
+        "Unity",
+        "Solo"
+      ],
+      "role": "Everything",
+      "team": "Just me",
+      "tools": "Unity, C#",
+      "madefor": "2D game development, year 2",
+      "image": "images/work/arena-shooter.webp",
+      "play": "swarm"
+    },
+    {
       "slug": "duck-fishing",
       "title": "Duck fishing",
       "date": "2026-02-26",
+      "year": "1",
       "summary": "One of four stalls in a 3D carnival made by a team of five. Cast a line into a paddling pool, hook a duck and keep hold of it while it fights back.",
       "tags": [
         "C++",
@@ -47,6 +184,7 @@
       "slug": "horror-room",
       "title": "Horror room",
       "date": "2026-02-10",
+      "year": "1",
       "summary": "A first-person room to explore by torchlight. Collect three presents before your battery runs out, and find out who you saved.",
       "tags": [
         "C++",
@@ -66,6 +204,7 @@
       "slug": "rpg-pinball",
       "title": "RPG Pinball",
       "date": "2026-02-08",
+      "year": "1",
       "summary": "Pinball where the bumpers aren't the target. Hit the falling enemies before they reach the bottom, and collect upgrades for more balls and more damage.",
       "tags": [
         "C++",
@@ -85,6 +224,7 @@
       "slug": "gladiator-arena",
       "title": "Gladiator Arena",
       "date": "2025-08-29",
+      "year": "1",
       "summary": "A text RPG that runs in the console, with turn-based fights, attacks you type out and eight chapters of story. Made by a team of five.",
       "tags": [
         "C++",
@@ -102,6 +242,7 @@
       "slug": "stealth-shooter",
       "title": "Stealth shooter",
       "date": "2025-08-13",
+      "year": "1",
       "summary": "A top-down shooter where guards patrol the building and can only see what's in front of them. Stay out of their view, grab the objective and get out.",
       "tags": [
         "C++",

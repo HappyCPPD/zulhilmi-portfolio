@@ -32,6 +32,16 @@
     });
   }
 
+  // Projects are grouped by year of study when the list asks for it.
+  function years(items, k) {
+    var seen = [];
+    items.forEach(function (p) { if (seen.indexOf(p.year) < 0) seen.push(p.year); });
+    return seen.sort(function (a, b) { return (b || 0) - (a || 0); }).map(function (y) {
+      return '<section class="year">' + (y ? "<h2>Year " + esc(y) + "</h2>" : "") + '<div class="entries grid lead">' +
+        items.filter(function (p) { return p.year === y; }).map(function (p) { return entry(p, k); }).join("") + "</div></section>";
+    }).join("");
+  }
+
   function entry(p, k) {
     var img = safeUrl(p.image), clip = safeUrl(p.video), work = k === KINDS.project;
     return '<a class="entry" href="' + k.page + "?slug=" + encodeURIComponent(p.slug) + '">' +
@@ -87,12 +97,12 @@
   document.querySelectorAll("[data-list]").forEach(function (el) {
     var kind = el.dataset.list, k = KINDS[kind], limit = Number(el.dataset.limit) || Infinity;
     function draw(items) {
-      el.innerHTML = items.slice(0, limit).map(function (p) { return entry(p, k); }).join("");
+      el.innerHTML = el.hasAttribute("data-years") ? years(items, k) : items.slice(0, limit).map(function (p) { return entry(p, k); }).join("");
       clips(el);
     }
     posts(kind).then(function (items) {
       var only = (el.dataset.only || "").split(" ").filter(Boolean);
-      if (only.length) items = items.filter(function (p) { return only.indexOf(p.slug) > -1; });
+      if (only.length) items = items.filter(function (p) { return only.indexOf(p.slug) > -1; }).sort(function (a, b) { return only.indexOf(a.slug) - only.indexOf(b.slug); });
       if (!items.length) {
         if (limit === Infinity) el.innerHTML = '<p class="lede">Nothing here yet.</p>';
         return;

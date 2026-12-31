@@ -1,6 +1,7 @@
 ---
 title: Horror room
 date: 2026-02-10
+year: 1
 summary: A first-person room to explore by torchlight. Collect three presents before your battery runs out, and find out who you saved.
 tags: C++, OpenGL, Solo
 role: Everything on top of the school's framework

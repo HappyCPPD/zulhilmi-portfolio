@@ -1,6 +1,7 @@
 ---
 title: RPG Pinball
 date: 2026-02-08
+year: 1
 summary: Pinball where the bumpers aren't the target. Hit the falling enemies before they reach the bottom, and collect upgrades for more balls and more damage.
 tags: C++, OpenGL, Solo
 role: Everything on top of the school's framework

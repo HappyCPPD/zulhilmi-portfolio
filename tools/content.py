@@ -16,6 +16,7 @@ Every .md file in devlogs/ and projects/ starts with a small header between two 
 Projects can also use `image:` (a thumbnail path such as images/foo.png), `link:` (a play or
 source URL) and `linkLabel:` (the button text),
 `source:` and `sourceLabel:` (a GitHub button next to it). 
+`year: 2` is the year of study the project is listed under on the projects page.
 `play: stealth` puts the game in js/stealth.js above the text.
 The optional facts `role:`, `team:`, `time:`, `tools:`, `madefor:` and `result:` show at the top of the page.
 Files whose name starts with _ are ignored.
@@ -49,6 +50,7 @@ tags: Unity, C#
 image: images/example.png
 link: https://mzee08.itch.io
 linkLabel: Play on itch.io
+year: 2
 role: Programmer
 team: Just me
 time: Two weeks
